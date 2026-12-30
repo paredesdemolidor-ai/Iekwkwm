@@ -12,10 +12,12 @@ jobs:
       - name: Checkout do Repositorio
         uses: actions/checkout@v4
 
-      - name: Extrair Instalador se Enviado via Upload
+      - name: Extrair Projeto (.sh ou .zip)
         run: |
           if [ -f "instalar_leviathan.sh" ]; then
             bash instalar_leviathan.sh
+          elif [ -f "LeviathanOS_NovoRepo.zip" ]; then
+            unzip -o LeviathanOS_NovoRepo.zip
           fi
 
       - name: Configurar Java 17
@@ -24,11 +26,12 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Aceitar Licencas do Android SDK
+      - name: Aceitar Todas as Licencas do Android SDK
         run: |
           mkdir -p "$ANDROID_HOME/licenses"
-          printf "\n24333f8a63b6825ea9c5514f83c2829b004d1fee" > "$ANDROID_HOME/licenses/android-sdk-license"
+          printf "\n8933bad161af4178b1185d1a37fbf41ea5269c55\nd56f5187479451eabf01fb78af6dfcb131a6481e\n24333f8a63b6825ea9c5514f83c2829b004d1fee" > "$ANDROID_HOME/licenses/android-sdk-license"
           printf "\n84831b9409646a918e30573bab4c9c91346d8abd" > "$ANDROID_HOME/licenses/android-sdk-preview-license"
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
 
       - name: Configurar Gradle 8.5
         uses: gradle/actions/setup-gradle@v3
@@ -36,7 +39,7 @@ jobs:
           gradle-version: '8.5'
 
       - name: Compilar APK Debug
-        run: gradle assembleDebug --no-daemon --stacktrace
+        run: gradle assembleDebug --no-daemon --info
 
       - name: Publicar APK Pronto
         uses: actions/upload-artifact@v4
