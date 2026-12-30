@@ -21,8 +21,8 @@ include(":app")
 EOF_LEVIATHAN
 cat << 'EOF_LEVIATHAN' > 'build.gradle.kts'
 plugins {
-    id("com.android.application") version "8.2.2" apply false
-    id("org.jetbrains.kotlin.android") version "1.9.22" apply false
+    id("com.android.application") version "8.1.4" apply false
+    id("org.jetbrains.kotlin.android") version "1.9.10" apply false
 }
 EOF_LEVIATHAN
 cat << 'EOF_LEVIATHAN' > 'gradle.properties'
@@ -68,6 +68,7 @@ dependencies {
     implementation("androidx.core:core-ktx:1.12.0")
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("com.google.android.material:material:1.11.0")
+    implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
 }
 EOF_LEVIATHAN
