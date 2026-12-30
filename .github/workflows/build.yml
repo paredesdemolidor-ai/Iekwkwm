@@ -26,20 +26,24 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Aceitar Todas as Licencas do Android SDK
+      - name: Preparar Android SDK 34
         run: |
           mkdir -p "$ANDROID_HOME/licenses"
           printf "\n8933bad161af4178b1185d1a37fbf41ea5269c55\nd56f5187479451eabf01fb78af6dfcb131a6481e\n24333f8a63b6825ea9c5514f83c2829b004d1fee" > "$ANDROID_HOME/licenses/android-sdk-license"
           printf "\n84831b9409646a918e30573bab4c9c91346d8abd" > "$ANDROID_HOME/licenses/android-sdk-preview-license"
           echo "sdk.dir=$ANDROID_HOME" > local.properties
+          if [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
+          fi
 
       - name: Configurar Gradle 8.5
-        uses: gradle/actions/setup-gradle@v3
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.5'
 
       - name: Compilar APK Debug
-        run: gradle assembleDebug --no-daemon --info
+        run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Publicar APK Pronto
         uses: actions/upload-artifact@v4
